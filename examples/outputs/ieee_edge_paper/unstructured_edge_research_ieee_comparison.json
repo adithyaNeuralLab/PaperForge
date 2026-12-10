@@ -1,0 +1,84 @@
+{
+  "original_source": "unstructured_edge_research.docx",
+  "generated_source": "unstructured_edge_research_ieee-conference",
+  "original_word_count": 180,
+  "generated_word_count": 146,
+  "blocks_preserved": 2,
+  "blocks_reorganized": 6,
+  "blocks_enhanced": 1,
+  "duplicates_removed": 0,
+  "section_diffs": [
+    {
+      "section_title": "Introduction",
+      "status": "preserved",
+      "original_excerpt": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+      "generated_excerpt": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+      "similarity": 1.0,
+      "notes": "Source headings: Introduction"
+    },
+    {
+      "section_title": "Related Work",
+      "status": "enhanced",
+      "original_excerpt": "Literature review shows that Malhotra et al. [1] introduced LSTM encoder-decoders for time-series anomalies, whereas Audibert et al. [2] proposed USAD using adversarial autoencoders.",
+      "generated_excerpt": "Literature review demonstrates that Malhotra et al. [1] introduced LSTM encoder-decoders for time-series anomalies, whereas Audibert et al. [2] proposed USAD using adversarial autoencoders.",
+      "similarity": 0.965,
+      "notes": "Source headings: Introduction"
+    },
+    {
+      "section_title": "Proposed Methodology",
+      "status": "reorganized",
+      "original_excerpt": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways. s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}} Fig. 1: End-to-end LightAnomaly architecture.",
+      "generated_excerpt": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways. s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}} Fig. 1: End-to-end LightAnomaly architecture.",
+      "similarity": 1.0,
+      "notes": "Source headings: Introduction"
+    },
+    {
+      "section_title": "Experimental Setup",
+      "status": "reorganized",
+      "original_excerpt": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+      "generated_excerpt": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+      "similarity": 1.0,
+      "notes": "Source headings: Introduction"
+    },
+    {
+      "section_title": "Results and Discussion",
+      "status": "reorganized",
+      "original_excerpt": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+      "generated_excerpt": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+      "similarity": 1.0,
+      "notes": "Source headings: Introduction"
+    },
+    {
+      "section_title": "Conclusion",
+      "status": "preserved",
+      "original_excerpt": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+      "generated_excerpt": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+      "similarity": 1.0,
+      "notes": "Source headings: unstructured"
+    }
+  ],
+  "terminology_changes": [],
+  "missing_info_notices": [
+    {
+      "category": "title",
+      "description": "No explicit document title found; title suggestions generated from content.",
+      "severity": "warning"
+    },
+    {
+      "category": "authors",
+      "description": "Author names and affiliations are missing in the source document.",
+      "severity": "warning"
+    },
+    {
+      "category": "abstract",
+      "description": "No explicit Abstract found; an extractive summary can be generated strictly from source content.",
+      "severity": "info"
+    },
+    {
+      "category": "keywords",
+      "description": "No Index Terms / Keywords found; keyword suggestions extracted from source terminology.",
+      "severity": "info"
+    }
+  ],
+  "summary": "Compared 'unstructured_edge_research.docx' (180 words) against 'unstructured_edge_research_ieee-conference' (146 words): 2 blocks preserved, 6 reorganized, 1 enhanced, 0 duplicates removed."
+}

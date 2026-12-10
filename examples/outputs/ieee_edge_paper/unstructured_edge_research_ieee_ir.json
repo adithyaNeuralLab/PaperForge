@@ -1,0 +1,778 @@
+{
+  "title": "Score: An Empirical Investigation of Lightanomaly",
+  "title_suggestions": [
+    "Score: An Empirical Investigation of Lightanomaly",
+    "Analysis of Score and Lightanomaly"
+  ],
+  "subtitle": "",
+  "authors": [],
+  "abstract": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways. Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+  "abstract_generated": true,
+  "keywords": [
+    "score",
+    "lightanomaly",
+    "Et Al",
+    "Achieves 95 F1",
+    "Achieves 95"
+  ],
+  "keywords_suggested": [
+    "score",
+    "lightanomaly",
+    "Et Al",
+    "Achieves 95 F1",
+    "Achieves 95"
+  ],
+  "sections": [
+    {
+      "section_id": "sec_01",
+      "title": "Introduction",
+      "ieee_role": "introduction",
+      "level": 1,
+      "label": "sec:introduction",
+      "blocks": [
+        {
+          "block_id": "blk_0006",
+          "block_type": "paragraph",
+          "text": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+          "runs": [
+            {
+              "text": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "code": false,
+              "superscript": false,
+              "subscript": false,
+              "hyperlink_url": null,
+              "citation_keys": [],
+              "ref_label": null,
+              "inline_math_latex": null,
+              "footnote_id": null
+            }
+          ],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": null,
+          "table": null,
+          "source_index": 6,
+          "source_heading": "Introduction",
+          "classified_role": "research_gaps",
+          "role_confidence": 0.666,
+          "secondary_roles": [],
+          "original_text": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        }
+      ],
+      "subsections": [],
+      "source_headings": [
+        "Introduction"
+      ],
+      "transition_note": null
+    },
+    {
+      "section_id": "sec_02",
+      "title": "Related Work",
+      "ieee_role": "related_work",
+      "level": 1,
+      "label": "sec:related_work",
+      "blocks": [
+        {
+          "block_id": "blk_0007",
+          "block_type": "paragraph",
+          "text": "Literature review demonstrates that Malhotra et al. [1] introduced LSTM encoder-decoders for time-series anomalies, whereas Audibert et al. [2] proposed USAD using adversarial autoencoders.",
+          "runs": [],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": null,
+          "table": null,
+          "source_index": 7,
+          "source_heading": "Introduction",
+          "classified_role": "literature_review",
+          "role_confidence": 0.639,
+          "secondary_roles": [],
+          "original_text": "Literature review shows that Malhotra et al. [1] introduced LSTM encoder-decoders for time-series anomalies, whereas Audibert et al. [2] proposed USAD using adversarial autoencoders.",
+          "was_rewritten": true,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": "Deterministic academic polish"
+        }
+      ],
+      "subsections": [],
+      "source_headings": [
+        "Introduction"
+      ],
+      "transition_note": "Building upon the motivation outlined above, this section reviews prior studies relevant to our approach."
+    },
+    {
+      "section_id": "sec_03",
+      "title": "Proposed Methodology",
+      "ieee_role": "methodology",
+      "level": 1,
+      "label": "sec:methodology",
+      "blocks": [
+        {
+          "block_id": "blk_0003",
+          "block_type": "paragraph",
+          "text": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways.",
+          "runs": [
+            {
+              "text": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways.",
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "code": false,
+              "superscript": false,
+              "subscript": false,
+              "hyperlink_url": null,
+              "citation_keys": [],
+              "ref_label": null,
+              "inline_math_latex": null,
+              "footnote_id": null
+            }
+          ],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": null,
+          "table": null,
+          "source_index": 3,
+          "source_heading": "Introduction",
+          "classified_role": "proposed_solution",
+          "role_confidence": 0.632,
+          "secondary_roles": [],
+          "original_text": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways.",
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        },
+        {
+          "block_id": "blk_0004",
+          "block_type": "equation",
+          "text": "s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}}",
+          "runs": [],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": {
+            "eq_id": "eq_001",
+            "label": "eq:1",
+            "latex": "s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}}",
+            "omml_xml": "<m:oMathPara xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:mo=\"http://schemas.microsoft.com/office/mac/office/2008/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:mv=\"urn:schemas-microsoft-com:mac:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\"><m:oMath><m:sSub><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>s</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>=</m:t></m:r><m:f><m:num><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>‖</m:t></m:r><m:sSub><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>x</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>-</m:t></m:r><m:sSub><m:e><m:acc><m:accPr><m:chr m:val=\"̂\"/></m:accPr><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>x</m:t></m:r></m:e></m:acc></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:sSubSup><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>‖</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sub><m:sup><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sup></m:sSubSup></m:num><m:den><m:sSubSup><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>σ</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub><m:sup><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sup></m:sSubSup></m:den></m:f></m:oMath></m:oMathPara>",
+            "mathml": null,
+            "is_display": true,
+            "number": 1,
+            "conversion_warnings": []
+          },
+          "figure": null,
+          "table": null,
+          "source_index": 4,
+          "source_heading": "Introduction",
+          "classified_role": "proposed_solution",
+          "role_confidence": 0.85,
+          "secondary_roles": [],
+          "original_text": null,
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        },
+        {
+          "block_id": "blk_0005",
+          "block_type": "figure",
+          "text": "Fig. 1: End-to-end LightAnomaly architecture.",
+          "runs": [],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": {
+            "fig_id": "fig_001",
+            "label": "fig:1",
+            "caption": "End-to-end LightAnomaly architecture.",
+            "asset": {
+              "asset_id": "img_001",
+              "filename": "fig_001.png",
+              "original_path": "/word/media/image1.png",
+              "extracted_path": "G:\\Packages\\PaperForge\\examples\\outputs\\ieee_edge_paper\\latex\\assets\\fig_001.png",
+              "mime_type": "image/png",
+              "width_px": 520,
+              "height_px": 260,
+              "dpi": null,
+              "sha256": "5fe42a734e6b2b6e73a25e57274da6d2af98cffae10b132fee5664d31538f3ad"
+            },
+            "number": 1,
+            "width_fraction": 0.9,
+            "placement": "htbp"
+          },
+          "table": null,
+          "source_index": 5,
+          "source_heading": "Introduction",
+          "classified_role": "system_architecture",
+          "role_confidence": 0.82,
+          "secondary_roles": [],
+          "original_text": null,
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        }
+      ],
+      "subsections": [],
+      "source_headings": [
+        "Introduction"
+      ],
+      "transition_note": "To address the identified gaps in prior literature, we detail the proposed methodology below."
+    },
+    {
+      "section_id": "sec_04",
+      "title": "Experimental Setup",
+      "ieee_role": "experimental_setup",
+      "level": 1,
+      "label": "sec:experimental_setup",
+      "blocks": [
+        {
+          "block_id": "blk_0008",
+          "block_type": "paragraph",
+          "text": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+          "runs": [
+            {
+              "text": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "code": false,
+              "superscript": false,
+              "subscript": false,
+              "hyperlink_url": null,
+              "citation_keys": [],
+              "ref_label": null,
+              "inline_math_latex": null,
+              "footnote_id": null
+            }
+          ],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": null,
+          "table": null,
+          "source_index": 8,
+          "source_heading": "Introduction",
+          "classified_role": "data_preprocessing",
+          "role_confidence": 0.688,
+          "secondary_roles": [
+            "experimental_config",
+            "dataset_description"
+          ],
+          "original_text": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        }
+      ],
+      "subsections": [],
+      "source_headings": [
+        "Introduction"
+      ],
+      "transition_note": "We next describe the datasets, preprocessing pipeline, and experimental configuration used for evaluation."
+    },
+    {
+      "section_id": "sec_05",
+      "title": "Results and Discussion",
+      "ieee_role": "results_discussion",
+      "level": 1,
+      "label": "sec:results_discussion",
+      "blocks": [
+        {
+          "block_id": "blk_0002",
+          "block_type": "paragraph",
+          "text": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+          "runs": [
+            {
+              "text": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "code": false,
+              "superscript": false,
+              "subscript": false,
+              "hyperlink_url": null,
+              "citation_keys": [],
+              "ref_label": null,
+              "inline_math_latex": null,
+              "footnote_id": null
+            }
+          ],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": null,
+          "table": null,
+          "source_index": 2,
+          "source_heading": "Introduction",
+          "classified_role": "experimental_results",
+          "role_confidence": 0.662,
+          "secondary_roles": [
+            "evaluation_metrics",
+            "dataset_description"
+          ],
+          "original_text": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        }
+      ],
+      "subsections": [],
+      "source_headings": [
+        "Introduction"
+      ],
+      "transition_note": "Following the experimental protocol, this section presents quantitative results and comparative analysis."
+    },
+    {
+      "section_id": "sec_06",
+      "title": "Conclusion",
+      "ieee_role": "conclusion",
+      "level": 1,
+      "label": "sec:conclusion",
+      "blocks": [
+        {
+          "block_id": "blk_0001",
+          "block_type": "paragraph",
+          "text": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+          "runs": [
+            {
+              "text": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+              "bold": false,
+              "italic": false,
+              "underline": false,
+              "code": false,
+              "superscript": false,
+              "subscript": false,
+              "hyperlink_url": null,
+              "citation_keys": [],
+              "ref_label": null,
+              "inline_math_latex": null,
+              "footnote_id": null
+            }
+          ],
+          "heading_level": 0,
+          "list_ordered": false,
+          "equation": null,
+          "figure": null,
+          "table": null,
+          "source_index": 1,
+          "source_heading": null,
+          "classified_role": "future_scope",
+          "role_confidence": 0.881,
+          "secondary_roles": [
+            "conclusion",
+            "evaluation_metrics"
+          ],
+          "original_text": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+          "was_rewritten": false,
+          "is_duplicate": false,
+          "duplicate_of_id": null,
+          "provenance_note": ""
+        }
+      ],
+      "subsections": [],
+      "source_headings": [],
+      "transition_note": "Finally, we summarize our key findings and outline directions for future investigation."
+    }
+  ],
+  "acknowledgment": "",
+  "equations": [
+    {
+      "eq_id": "eq_001",
+      "label": "eq:1",
+      "latex": "s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}}",
+      "omml_xml": "<m:oMathPara xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:mo=\"http://schemas.microsoft.com/office/mac/office/2008/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:mv=\"urn:schemas-microsoft-com:mac:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\"><m:oMath><m:sSub><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>s</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>=</m:t></m:r><m:f><m:num><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>‖</m:t></m:r><m:sSub><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>x</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>-</m:t></m:r><m:sSub><m:e><m:acc><m:accPr><m:chr m:val=\"̂\"/></m:accPr><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>x</m:t></m:r></m:e></m:acc></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:sSubSup><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>‖</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sub><m:sup><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sup></m:sSubSup></m:num><m:den><m:sSubSup><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>σ</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub><m:sup><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sup></m:sSubSup></m:den></m:f></m:oMath></m:oMathPara>",
+      "mathml": null,
+      "is_display": true,
+      "number": 1,
+      "conversion_warnings": []
+    }
+  ],
+  "figures": [
+    {
+      "fig_id": "fig_001",
+      "label": "fig:1",
+      "caption": "End-to-end LightAnomaly architecture.",
+      "asset": {
+        "asset_id": "img_001",
+        "filename": "fig_001.png",
+        "original_path": "/word/media/image1.png",
+        "extracted_path": "G:\\Packages\\PaperForge\\examples\\outputs\\ieee_edge_paper\\latex\\assets\\fig_001.png",
+        "mime_type": "image/png",
+        "width_px": 520,
+        "height_px": 260,
+        "dpi": null,
+        "sha256": "5fe42a734e6b2b6e73a25e57274da6d2af98cffae10b132fee5664d31538f3ad"
+      },
+      "number": 1,
+      "width_fraction": 0.9,
+      "placement": "htbp"
+    }
+  ],
+  "tables": [],
+  "footnotes": [],
+  "bibliography": [
+    {
+      "key": "malhotra2016_1",
+      "raw_text": "[1] P. Malhotra, \"LSTM-based encoder-decoder for multi-sensor anomaly detection,\" in Proc. ICML Workshop, 2016.",
+      "entry_type": "inproceedings",
+      "authors": [
+        "P. Malhotra"
+      ],
+      "title": "LSTM-based encoder-decoder for multi-sensor anomaly detection",
+      "venue": "in Proc. ICML Workshop",
+      "year": "2016",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "publisher": "",
+      "doi": "",
+      "url": "",
+      "number": 1,
+      "incomplete_fields": []
+    },
+    {
+      "key": "al2020_2",
+      "raw_text": "[2] J. Audibert et al., \"USAD: Unsupervised anomaly detection on multivariate time series,\" in Proc. ACM SIGKDD, pp. 3395--3404, 2020.",
+      "entry_type": "inproceedings",
+      "authors": [
+        "J. Audibert et al"
+      ],
+      "title": "USAD: Unsupervised anomaly detection on multivariate time series",
+      "venue": "in Proc. ACM SIGKDD",
+      "year": "2020",
+      "volume": "",
+      "issue": "",
+      "pages": "3395--3404",
+      "publisher": "",
+      "doi": "",
+      "url": "",
+      "number": 2,
+      "incomplete_fields": []
+    }
+  ],
+  "raw_blocks": [
+    {
+      "block_id": "blk_0001",
+      "block_type": "paragraph",
+      "text": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+      "runs": [
+        {
+          "text": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "code": false,
+          "superscript": false,
+          "subscript": false,
+          "hyperlink_url": null,
+          "citation_keys": [],
+          "ref_label": null,
+          "inline_math_latex": null,
+          "footnote_id": null
+        }
+      ],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": null,
+      "table": null,
+      "source_index": 1,
+      "source_heading": null,
+      "classified_role": "future_scope",
+      "role_confidence": 0.881,
+      "secondary_roles": [
+        "conclusion",
+        "evaluation_metrics"
+      ],
+      "original_text": "In conclusion, LightAnomaly achieves 95.1% F1-score while reducing edge memory footprint by 42%. Future work will extend this framework to multi-modal sensor streams.",
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    },
+    {
+      "block_id": "blk_0002",
+      "block_type": "paragraph",
+      "text": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+      "runs": [
+        {
+          "text": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "code": false,
+          "superscript": false,
+          "subscript": false,
+          "hyperlink_url": null,
+          "citation_keys": [],
+          "ref_label": null,
+          "inline_math_latex": null,
+          "footnote_id": null
+        }
+      ],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": null,
+      "table": null,
+      "source_index": 2,
+      "source_heading": "Introduction",
+      "classified_role": "experimental_results",
+      "role_confidence": 0.662,
+      "secondary_roles": [
+        "evaluation_metrics",
+        "dataset_description"
+      ],
+      "original_text": "Experimental results demonstrate that LightAnomaly achieves 95.1% F1-score and 3.8 ms latency on the TelemetryBench dataset, outperforming LSTM-AD (88.4% F1-score).",
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    },
+    {
+      "block_id": "blk_0003",
+      "block_type": "paragraph",
+      "text": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways.",
+      "runs": [
+        {
+          "text": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways.",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "code": false,
+          "superscript": false,
+          "subscript": false,
+          "hyperlink_url": null,
+          "citation_keys": [],
+          "ref_label": null,
+          "inline_math_latex": null,
+          "footnote_id": null
+        }
+      ],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": null,
+      "table": null,
+      "source_index": 3,
+      "source_heading": "Introduction",
+      "classified_role": "proposed_solution",
+      "role_confidence": 0.632,
+      "secondary_roles": [],
+      "original_text": "We propose LightAnomaly, a quantized residual attention architecture tailored for resource-constrained industrial gateways.",
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    },
+    {
+      "block_id": "blk_0004",
+      "block_type": "equation",
+      "text": "s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}}",
+      "runs": [],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": {
+        "eq_id": "eq_001",
+        "label": "eq:1",
+        "latex": "s_{t}=\\frac{\\|x_{t}-\\hat{x}_{t}\\|_{2}^{2}}{\\sigma_{t}^{2}}",
+        "omml_xml": "<m:oMathPara xmlns:m=\"http://schemas.openxmlformats.org/officeDocument/2006/math\" xmlns:wpc=\"http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas\" xmlns:mo=\"http://schemas.microsoft.com/office/mac/office/2008/main\" xmlns:mc=\"http://schemas.openxmlformats.org/markup-compatibility/2006\" xmlns:mv=\"urn:schemas-microsoft-com:mac:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:wp14=\"http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing\" xmlns:wp=\"http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing\" xmlns:w10=\"urn:schemas-microsoft-com:office:word\" xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:w14=\"http://schemas.microsoft.com/office/word/2010/wordml\" xmlns:wpg=\"http://schemas.microsoft.com/office/word/2010/wordprocessingGroup\" xmlns:wpi=\"http://schemas.microsoft.com/office/word/2010/wordprocessingInk\" xmlns:wne=\"http://schemas.microsoft.com/office/word/2006/wordml\" xmlns:wps=\"http://schemas.microsoft.com/office/word/2010/wordprocessingShape\"><m:oMath><m:sSub><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>s</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>=</m:t></m:r><m:f><m:num><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>‖</m:t></m:r><m:sSub><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>x</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>-</m:t></m:r><m:sSub><m:e><m:acc><m:accPr><m:chr m:val=\"̂\"/></m:accPr><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>x</m:t></m:r></m:e></m:acc></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub></m:sSub><m:sSubSup><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>‖</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sub><m:sup><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sup></m:sSubSup></m:num><m:den><m:sSubSup><m:e><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>σ</m:t></m:r></m:e><m:sub><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>t</m:t></m:r></m:sub><m:sup><m:r><w:rPr><w:rFonts w:ascii=\"Cambria Math\" w:hAnsi=\"Cambria Math\"/></w:rPr><m:t>2</m:t></m:r></m:sup></m:sSubSup></m:den></m:f></m:oMath></m:oMathPara>",
+        "mathml": null,
+        "is_display": true,
+        "number": 1,
+        "conversion_warnings": []
+      },
+      "figure": null,
+      "table": null,
+      "source_index": 4,
+      "source_heading": "Introduction",
+      "classified_role": "proposed_solution",
+      "role_confidence": 0.85,
+      "secondary_roles": [],
+      "original_text": null,
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    },
+    {
+      "block_id": "blk_0005",
+      "block_type": "figure",
+      "text": "Fig. 1: End-to-end LightAnomaly architecture.",
+      "runs": [],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": {
+        "fig_id": "fig_001",
+        "label": "fig:1",
+        "caption": "End-to-end LightAnomaly architecture.",
+        "asset": {
+          "asset_id": "img_001",
+          "filename": "fig_001.png",
+          "original_path": "/word/media/image1.png",
+          "extracted_path": "G:\\Packages\\PaperForge\\examples\\outputs\\ieee_edge_paper\\latex\\assets\\fig_001.png",
+          "mime_type": "image/png",
+          "width_px": 520,
+          "height_px": 260,
+          "dpi": null,
+          "sha256": "5fe42a734e6b2b6e73a25e57274da6d2af98cffae10b132fee5664d31538f3ad"
+        },
+        "number": 1,
+        "width_fraction": 0.9,
+        "placement": "htbp"
+      },
+      "table": null,
+      "source_index": 5,
+      "source_heading": "Introduction",
+      "classified_role": "system_architecture",
+      "role_confidence": 0.82,
+      "secondary_roles": [],
+      "original_text": null,
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    },
+    {
+      "block_id": "blk_0006",
+      "block_type": "paragraph",
+      "text": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+      "runs": [
+        {
+          "text": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "code": false,
+          "superscript": false,
+          "subscript": false,
+          "hyperlink_url": null,
+          "citation_keys": [],
+          "ref_label": null,
+          "inline_math_latex": null,
+          "footnote_id": null
+        }
+      ],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": null,
+      "table": null,
+      "source_index": 6,
+      "source_heading": "Introduction",
+      "classified_role": "research_gaps",
+      "role_confidence": 0.666,
+      "secondary_roles": [],
+      "original_text": "Industrial IoT edge nodes suffer from constrained RAM and intermittent connectivity, making heavy cloud-based anomaly detection infeasible. Existing deep recurrent models fail to meet sub-10 ms latency constraints.",
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    },
+    {
+      "block_id": "blk_0007",
+      "block_type": "paragraph",
+      "text": "Literature review demonstrates that Malhotra et al. [1] introduced LSTM encoder-decoders for time-series anomalies, whereas Audibert et al. [2] proposed USAD using adversarial autoencoders.",
+      "runs": [],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": null,
+      "table": null,
+      "source_index": 7,
+      "source_heading": "Introduction",
+      "classified_role": "literature_review",
+      "role_confidence": 0.639,
+      "secondary_roles": [],
+      "original_text": "Literature review shows that Malhotra et al. [1] introduced LSTM encoder-decoders for time-series anomalies, whereas Audibert et al. [2] proposed USAD using adversarial autoencoders.",
+      "was_rewritten": true,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": "Deterministic academic polish"
+    },
+    {
+      "block_id": "blk_0008",
+      "block_type": "paragraph",
+      "text": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+      "runs": [
+        {
+          "text": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+          "bold": false,
+          "italic": false,
+          "underline": false,
+          "code": false,
+          "superscript": false,
+          "subscript": false,
+          "hyperlink_url": null,
+          "citation_keys": [],
+          "ref_label": null,
+          "inline_math_latex": null,
+          "footnote_id": null
+        }
+      ],
+      "heading_level": 0,
+      "list_ordered": false,
+      "equation": null,
+      "figure": null,
+      "table": null,
+      "source_index": 8,
+      "source_heading": "Introduction",
+      "classified_role": "data_preprocessing",
+      "role_confidence": 0.688,
+      "secondary_roles": [
+        "experimental_config",
+        "dataset_description"
+      ],
+      "original_text": "The TelemetryBench dataset comprises 120,000 multivariate sensor windows across 18 channels. Data preprocessing applies z-score standardization and sliding-window segmentation (W=64). Models were trained on an NVIDIA T4 GPU using Adam (lr=0.001, batch_size=64).",
+      "was_rewritten": false,
+      "is_duplicate": false,
+      "duplicate_of_id": null,
+      "provenance_note": ""
+    }
+  ],
+  "unsupported_constructs": [],
+  "missing_information": [
+    {
+      "category": "title",
+      "description": "No explicit document title found; title suggestions generated from content.",
+      "severity": "warning"
+    },
+    {
+      "category": "authors",
+      "description": "Author names and affiliations are missing in the source document.",
+      "severity": "warning"
+    },
+    {
+      "category": "abstract",
+      "description": "No explicit Abstract found; an extractive summary can be generated strictly from source content.",
+      "severity": "info"
+    },
+    {
+      "category": "keywords",
+      "description": "No Index Terms / Keywords found; keyword suggestions extracted from source terminology.",
+      "severity": "info"
+    }
+  ],
+  "conversion_warnings": [],
+  "source_format": "docx",
+  "source_path": "G:\\Packages\\PaperForge\\examples\\inputs\\unstructured_edge_research.docx",
+  "detected_domain": "general",
+  "metadata": {
+    "core_title": "",
+    "core_author": "python-docx",
+    "core_keywords": "",
+    "core_subject": ""
+  }
+}
